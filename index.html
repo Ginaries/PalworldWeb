@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Palworld Planificador</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Palworld 1.0</p>
+        <h1>Planificador</h1>
+      </div>
+      <div class="header-actions">
+        <button id="exportProjectBtn" class="icon-button" title="Exportar proyecto" aria-label="Exportar proyecto">
+          <span aria-hidden="true">E</span>
+        </button>
+        <label class="icon-button file-button" title="Importar proyecto o datos" aria-label="Importar proyecto o datos">
+          <span aria-hidden="true">I</span>
+          <input id="importFile" type="file" accept="application/json,.json" />
+        </label>
+        <button id="resetBtn" class="icon-button danger" title="Vaciar proyecto" aria-label="Vaciar proyecto">
+          <span aria-hidden="true">x</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="panel catalog-panel" aria-label="Catalogo de recetas">
+        <div class="toolbar">
+          <label class="search">
+            <span aria-hidden="true">/</span>
+            <input id="searchInput" type="search" placeholder="Buscar estructura, arma, munición o material" autocomplete="off" />
+          </label>
+          <select id="categoryFilter" aria-label="Categoria"></select>
+        </div>
+        <div class="mini-stats">
+          <span id="datasetCount">0 recetas</span>
+          <span id="snapshotLabel"></span>
+        </div>
+        <div id="recipeList" class="recipe-list"></div>
+      </aside>
+
+      <section class="panel planner-panel" aria-label="Proyecto">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Proyecto</p>
+            <h2>Objetivos</h2>
+          </div>
+          <div class="toggle-line">
+            <label>
+              <input id="expandToggle" type="checkbox" checked />
+              <span>Base</span>
+            </label>
+            <label>
+              <input id="batchToggle" type="checkbox" checked />
+              <span>Lotes</span>
+            </label>
+            <button id="clearInventoryBtn" class="text-button danger" type="button" title="Limpiar recursos marcados" aria-label="Limpiar recursos marcados">
+              Limpiar recursos
+            </button>
+          </div>
+        </div>
+
+        <div id="targetList" class="target-list"></div>
+
+        <div class="tabs" role="tablist" aria-label="Resultados">
+          <button class="tab active" data-view="tree" type="button">Arbol</button>
+          <button class="tab" data-view="base" type="button">Recursos</button>
+          <button class="tab" data-view="craft" type="button">Fabricar</button>
+          <button class="tab" data-view="direct" type="button">Directo</button>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-label">
+            <span id="progressText">0%</span>
+            <span id="missingText">Sin objetivos</span>
+          </div>
+          <div class="progress-bar" aria-hidden="true"><span id="progressBar"></span></div>
+        </div>
+
+        <div id="resultList" class="result-list"></div>
+      </section>
+
+      <aside class="panel detail-panel" aria-label="Detalle">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Detalle</p>
+            <h2 id="detailTitle">Sin seleccion</h2>
+          </div>
+        </div>
+        <div id="detailBody" class="detail-body"></div>
+      </aside>
+    </main>
+
+    <template id="emptyTemplate">
+      <div class="empty-state">
+        <strong>Nada elegido todavia.</strong>
+        <span>Agrega estructuras desde el catalogo para ver recursos, faltantes y pasos.</span>
+      </div>
+    </template>
+
+    <script src="data/palworld-data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
